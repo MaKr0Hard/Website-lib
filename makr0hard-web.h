@@ -37,9 +37,9 @@ typedef struct {
 
 methods_t method_from_str (char* request) {
     char* method_name_str = word_at_nbr(request, 1);//SEGFAULT ?
-    if (strcmp(method_name_str, "GET")) {
+    if (strcmp(method_name_str, "GET") == 0) {
         return GET;
-    } else if (strcmp(method_name_str, "POST")) {
+    } else if (strcmp(method_name_str, "POST") == 0) {
         return POST;
     } else {
         return UNKNOWN;
