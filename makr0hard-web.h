@@ -4,6 +4,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include "stringmanip.h"
 
 enum methods {
     UNKNOWN,
@@ -21,7 +22,7 @@ char* word_at_nbr (char* string, int nbr) {
         word = strtok(string, " ");
     }
     for (int i = 1; i < nbr; i++) {
-            word = strtok(NULL, " ");
+        word = strtok(NULL, " ");
     }
     puts(word);
     puts(word);
@@ -37,7 +38,7 @@ typedef struct {
 } RequestInfo;
 
 methods_t method_from_str (char* request) {
-    char* method_name_str = word_at_nbr(request, 1);//SEGFAULT ?
+    char* method_name_str = split_space(0);//word_at_nbr(request, 1);//SEGFAULT ?
     if (strcmp(method_name_str, "GET") == 0) {
         return GET;
     } else if (strcmp(method_name_str, "POST") == 0) {
@@ -48,7 +49,7 @@ methods_t method_from_str (char* request) {
 }
 
 char* path_from_str (char* request) {
-    char* path = word_at_nbr(request, 2);
+    char* path = split_space(1);
     return path;
 }
 
