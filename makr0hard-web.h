@@ -16,14 +16,15 @@ enum methods {
 };
 
 char* word_at_nbr (char* string, int nbr) {
-    char* context;
     char* word = "";
     if (nbr != 0) {
-        word = strtok_r(string, " ", &context);
+        word = strtok(string, " ");
     }
     for (int i = 1; i < nbr; i++) {
-            word = strtok_r(NULL, " ", &context);
+            word = strtok(NULL, " ");
     }
+    puts(word);
+    puts(word);
     return word;
 }
 
