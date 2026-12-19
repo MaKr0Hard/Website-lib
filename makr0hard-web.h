@@ -4,7 +4,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
-#include "stringmanip.h"
+#include <makr0hard/stringmanip.h>
 
 enum methods {
     UNKNOWN,
