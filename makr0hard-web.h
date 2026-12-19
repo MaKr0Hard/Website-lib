@@ -67,9 +67,12 @@ RequestInfo examinate_request(char* request) {
     return requestInfo;
 }
 
-int send_better_response (int client, int code, char* content_type, char* body) {
-    char head[35];
-    snprintf(head, sizeof(head), "HTTP/1.1 %d OK \r\n", code);
+int send_better_response (int client, int code, char* content_type, char* body, char* err_name) {
+    char head[1024];
+    if (err_name == NULL) {
+        snprintf(head, sizeof(head), "HTTP/1.1 %d OK \r\n", code);
+    }
+    snprintf(head, sizeof(head), "HTTP/1.1 %d %s \r\n", code, err_name);
 
     char content_type_send[1024];
     snprintf(content_type_send, sizeof(content_type_send), "Content-Type: %s\r\n", content_type);
