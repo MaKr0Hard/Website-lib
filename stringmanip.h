@@ -2,8 +2,8 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#define SIZE 1000
-char line[SIZE];
+#define LINE_SIZE 1000
+char line[LINE_SIZE];
 int length_to_space(char *s) {
     char *i = s;
     while (*i != ' ' && *i != '\0') {

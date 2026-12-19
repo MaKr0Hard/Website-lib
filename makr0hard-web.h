@@ -37,8 +37,13 @@ typedef struct {
     //int httpversion;
 } RequestInfo;
 
-methods_t method_from_str (char* request) {
-    char* method_name_str = split_space(0);//word_at_nbr(request, 1);//SEGFAULT ?
+methods_t method_from_str (char* request) {//TODO : Find out why that's not working
+    strncpy(line, request, LINE_SIZE - 1);
+    char* method_name_str = split_space(0); //word_at_nbr(request, 1);//SEGFAULT ?
+    if (method_name_str == NULL) {
+        puts("segfault ?");
+        return UNKNOWN;
+    }
     if (strcmp(method_name_str, "GET") == 0) {
         return GET;
     } else if (strcmp(method_name_str, "POST") == 0) {
@@ -49,6 +54,7 @@ methods_t method_from_str (char* request) {
 }
 
 char* path_from_str (char* request) {
+    strncpy(line, request, LINE_SIZE - 1);
     char* path = split_space(1);
     return path;
 }
@@ -57,6 +63,7 @@ RequestInfo examinate_request(char* request) {
     RequestInfo requestInfo;
     requestInfo.method = method_from_str(request);
     requestInfo.path = path_from_str(request);
+    puts(requestInfo.path);
     return requestInfo;
 }
 
